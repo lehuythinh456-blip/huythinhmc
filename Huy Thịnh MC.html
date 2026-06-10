@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lê Huy Thịnh – MC & Host</title>
+<meta name="description" content="MC chuyên nghiệp với 7 năm kinh nghiệm dẫn chương trình, 5 năm livestream và giọng nói thương hiệu cho các nhãn hàng lớn tại Việt Nam.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #C9A84C;
+    --dark: #0F0E0C;
+    --dark2: #1A1916;
+    --dark3: #26241F;
+    --text-main: #F5F0E8;
+    --text-muted: #A89E88;
+    --text-dim: #6B6357;
+    --radius: 4px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--dark);
+    color: var(--text-main);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15,14,12,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 0.5px solid rgba(201,168,76,0.2);
+    padding: 0 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--gold); letter-spacing: 0.03em;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400;
+    color: var(--text-muted); text-decoration: none;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: calc(100vh - 56px);
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    gap: 4rem;
+    align-items: center;
+  }
+  .hero-label {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-label::before {
+    content: ''; display: block;
+    width: 32px; height: 0.5px; background: var(--gold);
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 700; line-height: 1.05;
+    color: var(--text-main); margin-bottom: 0.3em;
+  }
+  .hero-name span { color: var(--gold); }
+  .hero-tagline {
+    font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+    color: var(--text-muted); font-weight: 300;
+    margin-bottom: 2.5rem; max-width: 460px;
+  }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-bottom: 3rem;
+    border-top: 0.5px solid rgba(201,168,76,0.15);
+    padding-top: 2rem;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--gold); line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px; color: var(--text-dim);
+    letter-spacing: 0.06em; text-transform: uppercase; margin-top: 4px;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 12px 28px;
+    background: var(--gold); color: var(--dark);
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border: none; border-radius: var(--radius);
+    cursor: pointer; text-decoration: none;
+    transition: opacity 0.2s; display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-outline {
+    padding: 12px 28px;
+    background: transparent; color: var(--gold);
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border: 0.5px solid rgba(201,168,76,0.5);
+    border-radius: var(--radius);
+    cursor: pointer; text-decoration: none;
+    transition: border-color 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); }
+
+  /* HERO PHOTO */
+  .hero-right { position: relative; }
+  .hero-photo-frame {
+    position: relative; width: 100%; aspect-ratio: 3/4;
+    overflow: hidden; border-radius: 2px;
+  }
+  .hero-photo-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+    display: block; transition: opacity 0.3s;
+  }
+  .photo-border-accent {
+    position: absolute; top: 16px; right: -16px;
+    width: 100%; height: 100%;
+    border: 0.5px solid rgba(201,168,76,0.3);
+    border-radius: 2px; z-index: -1;
+  }
+  .photo-thumbnails { display: flex; gap: 8px; margin-top: 10px; }
+  .photo-thumb {
+    flex: 1; aspect-ratio: 1/1; overflow: hidden;
+    border-radius: 2px; cursor: pointer;
+    border: 0.5px solid rgba(201,168,76,0.1);
+    transition: border-color 0.2s;
+  }
+  .photo-thumb:hover { border-color: rgba(201,168,76,0.5); }
+  .photo-thumb.active { border-color: var(--gold); }
+  .photo-thumb img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top; display: block;
+  }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 0.5px solid rgba(201,168,76,0.12); margin: 0; }
+
+  /* SECTIONS */
+  .section { max-width: 900px; margin: 0 auto; padding: 5rem 2rem; }
+  .section-label {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before { content: ''; display: block; width: 24px; height: 0.5px; background: var(--gold); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700; line-height: 1.15;
+    color: var(--text-main); margin-bottom: 1.5rem;
+  }
+
+  /* EXPERTISE */
+  .expertise-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px; background: rgba(201,168,76,0.1);
+    border: 0.5px solid rgba(201,168,76,0.1); margin-top: 3rem;
+  }
+  .expertise-card { background: var(--dark2); padding: 2rem 1.5rem; transition: background 0.2s; }
+  .expertise-card:hover { background: var(--dark3); }
+  .exp-icon { font-size: 28px; margin-bottom: 1rem; color: var(--gold); font-family: 'Playfair Display', serif; font-weight: 700; }
+  .exp-title { font-size: 15px; font-weight: 600; color: var(--text-main); margin-bottom: 0.5rem; }
+  .exp-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* BRANDS */
+  .brands-section { background: var(--dark2); }
+  .brands-inner { max-width: 900px; margin: 0 auto; padding: 4rem 2rem; }
+  .brands-list { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2rem; }
+  .brand-tag {
+    padding: 8px 18px;
+    border: 0.5px solid rgba(201,168,76,0.25); border-radius: 2px;
+    font-size: 13px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.04em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .brand-tag:hover { border-color: var(--gold); color: var(--gold); }
+  .award-block {
+    background: var(--dark3);
+    border: 0.5px solid rgba(201,168,76,0.2);
+    border-left: 3px solid var(--gold);
+    padding: 2rem 2.5rem; margin-top: 3rem;
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .award-year { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .award-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.4rem; }
+  .award-sub { font-size: 13px; color: var(--text-muted); }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 2.5rem; }
+  .service-card {
+    background: var(--dark2); border: 0.5px solid rgba(201,168,76,0.12);
+    border-radius: var(--radius); padding: 1.75rem; transition: border-color 0.2s;
+  }
+  .service-card:hover { border-color: rgba(201,168,76,0.4); }
+  .service-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: rgba(201,168,76,0.2); line-height: 1; margin-bottom: 0.75rem; }
+  .service-title { font-size: 15px; font-weight: 600; color: var(--text-main); margin-bottom: 0.5rem; }
+  .service-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* CONTACT */
+  .contact-section { background: var(--dark2); border-top: 0.5px solid rgba(201,168,76,0.15); }
+  .contact-inner {
+    max-width: 900px; margin: 0 auto; padding: 5rem 2rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+  }
+  .contact-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 2rem; line-height: 1.7; }
+  .contact-item { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+  .contact-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+  .contact-text { font-size: 14px; color: var(--text-muted); }
+  .contact-text strong { color: var(--text-main); font-weight: 500; }
+  .social-links { display: flex; flex-direction: column; gap: 12px; margin-top: 2rem; }
+  .social-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px; border: 0.5px solid rgba(201,168,76,0.15);
+    border-radius: var(--radius); text-decoration: none; color: var(--text-muted);
+    font-size: 13px; letter-spacing: 0.04em; transition: border-color 0.2s, color 0.2s;
+  }
+  .social-link:hover { border-color: rgba(201,168,76,0.5); color: var(--gold); }
+  .social-link-name { font-weight: 500; }
+
+  footer {
+    border-top: 0.5px solid rgba(201,168,76,0.1);
+    padding: 2rem; text-align: center;
+    font-size: 12px; color: var(--text-dim); letter-spacing: 0.04em;
+  }
+  footer span { color: var(--gold); }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; gap: 2.5rem; }
+    .hero-right { order: -1; max-width: 320px; margin: 0 auto; }
+    .photo-border-accent { display: none; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Huy Thịnh</div>
+  <div class="nav-links">
+    <a href="#expertise">Kỹ năng</a>
+    <a href="#brands">Thương hiệu</a>
+    <a href="#services">Dịch vụ</a>
+    <a href="#contact">Liên hệ</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-label">MC – Host – Voice Talent</div>
+    <h1 class="hero-name">Lê Huy <span>Thịnh</span></h1>
+    <p class="hero-tagline">MC chuyên nghiệp với hơn 7 năm kinh nghiệm dẫn chương trình, 5 năm livestream và giọng nói thương hiệu cho các nhãn hàng lớn tại Việt Nam.</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">7+</div>
+        <div class="stat-label">Năm MC</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Năm Livestream</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">20+</div>
+        <div class="stat-label">Thương hiệu</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Hợp tác ngay</a>
+      <a href="#services" class="btn-outline">Xem dịch vụ</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-photo-frame">
+      <!-- ĐỔI link ảnh bên dưới thành link ảnh public của bạn (Imgur, Cloudinary, v.v.) -->
+      <img id="mainPhoto"
+        src="https://drive.google.com/thumbnail?id=1-75LMfjsUHnc3hFXhhumI-bYFAtreWuZ&sz=w800"
+        alt="Lê Huy Thịnh – MC chuyên nghiệp">
+    </div>
+    <div class="photo-border-accent"></div>
+    <div class="photo-thumbnails">
+      <div class="photo-thumb active" onclick="switchPhoto(this, 'https://drive.google.com/thumbnail?id=1-75LMfjsUHnc3hFXhhumI-bYFAtreWuZ&sz=w800')">
+        <img src="https://drive.google.com/thumbnail?id=1-75LMfjsUHnc3hFXhhumI-bYFAtreWuZ&sz=w200" alt="">
+      </div>
+      <div class="photo-thumb" onclick="switchPhoto(this, 'https://drive.google.com/thumbnail?id=1yBeAUFZQAePoh46vB5P2CA85OpA2WYU6&sz=w800')">
+        <img src="https://drive.google.com/thumbnail?id=1yBeAUFZQAePoh46vB5P2CA85OpA2WYU6&sz=w200" alt="">
+      </div>
+      <div class="photo-thumb" onclick="switchPhoto(this, 'https://drive.google.com/thumbnail?id=1HG_Zhb7W8ieVOaElhnwOVWXcM_9nw0X_&sz=w800')">
+        <img src="https://drive.google.com/thumbnail?id=1HG_Zhb7W8ieVOaElhnwOVWXcM_9nw0X_&sz=w200" alt="">
+      </div>
+      <div class="photo-thumb" onclick="switchPhoto(this, 'https://drive.google.com/thumbnail?id=122PatB_9TLHUAoyEE4zMgq8ejhluV27V&sz=w800')">
+        <img src="https://drive.google.com/thumbnail?id=122PatB_9TLHUAoyEE4zMgq8ejhluV27V&sz=w200" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERTISE -->
+<section class="section" id="expertise">
+  <div class="section-label">Chuyên môn</div>
+  <h2 class="section-title">Đa dạng hình thức,<br>một tiêu chuẩn</h2>
+  <div class="expertise-grid">
+    <div class="expertise-card">
+      <div class="exp-icon">01</div>
+      <div class="exp-title">MC – Dẫn chương trình</div>
+      <div class="exp-desc">Sự kiện doanh nghiệp, gala, lễ trao giải, hội nghị trong và ngoài trời với phong thái chuyên nghiệp, linh hoạt.</div>
+    </div>
+    <div class="expertise-card">
+      <div class="exp-icon">02</div>
+      <div class="exp-title">Host Livestream</div>
+      <div class="exp-desc">5 năm kinh nghiệm livestream thương mại điện tử, giới thiệu sản phẩm và các sự kiện trực tuyến cho nhãn hàng lớn.</div>
+    </div>
+    <div class="expertise-card">
+      <div class="exp-icon">03</div>
+      <div class="exp-title">Voice Talent</div>
+      <div class="exp-desc">Lồng tiếng thương hiệu, quảng cáo, phim tài liệu, TVC và các nội dung âm thanh cho Sony, Zalo, Masan, Đông Á Bank.</div>
+    </div>
+    <div class="expertise-card">
+      <div class="exp-icon">04</div>
+      <div class="exp-title">Giảng dạy</div>
+      <div class="exp-desc">Đào tạo giọng nói, kỹ năng dẫn chương trình và phát triển bản thân cho thế hệ MC, KOL trẻ.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- BRANDS -->
+<div class="brands-section">
+  <div class="brands-inner" id="brands">
+    <div class="section-label">Đối tác</div>
+    <h2 class="section-title" style="font-size: clamp(1.6rem,3.5vw,2.2rem);">Những tên tuổi đã tin tưởng đồng hành</h2>
+    <div class="brands-list">
+      <div class="brand-tag">Sony</div>
+      <div class="brand-tag">Zalo</div>
+      <div class="brand-tag">Masan</div>
+      <div class="brand-tag">Đông Á Bank</div>
+      <div class="brand-tag">We Choice Awards</div>
+      <div class="brand-tag">Unilever</div>
+      <div class="brand-tag">Lazada</div>
+      <div class="brand-tag">TMV Ngọc Dung</div>
+    </div>
+    <div class="award-block">
+      <div class="award-year">Giải thưởng · 2021</div>
+      <div class="award-title">Gương mặt triển vọng</div>
+      <div class="award-sub">Cuộc thi Người dẫn chương trình Phát thanh – Truyền hình toàn quốc</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-label">Dịch vụ</div>
+  <h2 class="section-title">Tôi có thể làm gì<br>cho thương hiệu của bạn?</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">I</div>
+      <div class="service-title">Dẫn sự kiện doanh nghiệp</div>
+      <div class="service-desc">Hội nghị, lễ ra mắt sản phẩm, gala dinner, lễ trao giải, sự kiện nội bộ và bên ngoài.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">II</div>
+      <div class="service-title">Host livestream thương hiệu</div>
+      <div class="service-desc">Livestream bán hàng, ra mắt sản phẩm, sự kiện trực tuyến trên TikTok, Facebook, Shopee, Lazada.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">III</div>
+      <div class="service-title">Lồng tiếng & Voice Over</div>
+      <div class="service-desc">TVC, phim quảng cáo, phim tài liệu, hệ thống IVR, nội dung podcast và âm thanh thương hiệu.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">IV</div>
+      <div class="service-title">Đào tạo MC & Giọng nói</div>
+      <div class="service-desc">Khóa học kỹ năng dẫn chương trình, phát âm chuẩn, xây dựng phong cách cá nhân cho MC trẻ.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <div class="section-label">Liên hệ</div>
+      <h2 class="section-title" style="font-size:clamp(1.8rem,4vw,2.4rem);">Hãy cùng<br>tạo nên điều đặc biệt</h2>
+      <p class="contact-desc">Bạn đang tìm MC cho sự kiện sắp tới? Cần giọng nói thương hiệu? Hãy nhắn tin — Thịnh sẽ phản hồi trong vòng 24 giờ.</p>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div class="contact-text"><strong>Kinh nghiệm:</strong> 7 năm MC · 5 năm Livestream</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div class="contact-text"><strong>Khu vực:</strong> TP. Hồ Chí Minh & toàn quốc</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div class="contact-text"><strong>Hợp tác:</strong> Sự kiện, thương hiệu, giáo dục</div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div class="section-label" style="margin-top:0;">Mạng xã hội</div>
+      <div class="social-links">
+        <a href="https://www.facebook.com/HuyThinhMC/" class="social-link" target="_blank">
+          <span class="social-link-name">Facebook · HuyThinhMC</span>
+          <span>↗</span>
+        </a>
+        <a href="https://www.instagram.com/huythinh_le/" class="social-link" target="_blank">
+          <span class="social-link-name">Instagram · huythinh_le</span>
+          <span>↗</span>
+        </a>
+        <a href="https://www.tiktok.com/@thinhradio" class="social-link" target="_blank">
+          <span class="social-link-name">TikTok · thinhradio</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 <span>Lê Huy Thịnh</span> · MC – Host – Voice Talent</p>
+</footer>
+
+<script>
+function switchPhoto(thumb, url) {
+  document.querySelectorAll('.photo-thumb').forEach(function(t) { t.classList.remove('active'); });
+  thumb.classList.add('active');
+  var mainImg = document.getElementById('mainPhoto');
+  mainImg.style.opacity = '0';
+  setTimeout(function() {
+    mainImg.src = url;
+    mainImg.style.opacity = '1';
+  }, 200);
+}
+</script>
+
+</body>
+</html>
